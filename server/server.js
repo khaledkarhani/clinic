@@ -6,6 +6,8 @@ import jwt from "jsonwebtoken";
 import "dotenv/config";
 import { initDatabase, DB_CONFIG, DB_NAME } from "./initDB.js";
 
+console.log("ENV CHECK → DB_HOST:", process.env.DB_HOST, "| DB_PORT:", process.env.DB_PORT, "| DB_NAME:", process.env.DB_NAME);
+
 const app = express();
 app.use(cors());           // allow the React app (port 5173) to call this API
 app.use(express.json());   // read JSON bodies
