@@ -14,7 +14,7 @@ app.use(express.json());   // read JSON bodies
 try {
     await initDatabase();
 } catch (err) {
-    console.error("❌ Could not create the database. Is MySQL running in XAMPP?\n", err.message);
+    console.error("❌ DB init failed. Full error:", err);
     process.exit(1);
 }
 

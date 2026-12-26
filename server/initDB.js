@@ -38,7 +38,7 @@ async function connectWithRetry(tries = 10, delayMs = 3000) {
  */
 export async function initDatabase() {
     // 1) Connect to MySQL server WITHOUT selecting a database
-    const conn = await mysql.createConnection(DB_CONFIG);
+    const conn = await connectWithRetry();
 
     // 2) Create the database
     await conn.query(
