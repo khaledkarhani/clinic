@@ -459,7 +459,7 @@ app.delete("/api/appointments/:id", auth, async (req, res) => {
     }
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 API running on http://localhost:${PORT}`));
 
 /* ------------------------- MIDDLEWARE ------------------------- */
