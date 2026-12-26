@@ -1,15 +1,16 @@
 import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
+import "dotenv/config";
 
 // XAMPP default MySQL settings: user "root", empty password, port 3306
 export const DB_CONFIG = {
-    host: "localhost",
-    user: "root",
-    password: "",
-    port: 3306,
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    port: Number(process.env.DB_PORT) || 3306,
 };
 
-export const DB_NAME = "clinic_db";
+export const DB_NAME = process.env.DB_NAME || "clinic_db";
 
 // Small helper: a date N days from today as "YYYY-MM-DD" (keeps seed slots in the future)
 function dayFromNow(n) {
