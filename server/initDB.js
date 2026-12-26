@@ -18,6 +18,20 @@ function dayFromNow(n) {
     return d.toISOString().slice(0, 10);
 }
 
+// Try connecting a few times — on cloud hosts (Railway) the database may not be
+// reachable the instant the app starts, because the private network needs a moment.
+async function connectWithRetry(tries = 10, delayMs = 3000) {
+    for (let i = 1; i <= tries; i++) {
+        try {
+            return await mysql.createConnection(DB_CONFIG);
+        } catch (err) {
+            console.log(`⏳ DB not ready (attempt ${i}/${tries}): ${err.code || err.message}`);
+            if (i === tries) throw err;
+            await new Promise((r) => setTimeout(r, delayMs));
+        }
+    }
+}
+
 /**
  * Creates the database, all tables, and sample rows (only if users is empty).
  * Safe to run many times: uses IF NOT EXISTS.
