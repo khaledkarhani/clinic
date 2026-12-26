@@ -8,6 +8,7 @@ export const DB_CONFIG = {
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     port: Number(process.env.DB_PORT) || 3306,
+    allowPublicKeyRetrieval: true,
 };
 
 export const DB_NAME = process.env.DB_NAME || "clinic_db";
