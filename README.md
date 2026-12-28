@@ -1,16 +1,96 @@
-# React + Vite
+# MediBook — Clinic Appointment Booking System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application for booking medical appointments online, built for CSCI426 – Advanced Web Programming (Phase 2).
 
-Currently, two official plugins are available:
+Patients browse doctors and book open time slots, doctors manage their availability and appointments, and an admin oversees the whole system. Access is controlled with role-based access control (RBAC) and JWT authentication.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Demo
+- Frontend (GitHub Pages): https://khaledkarhani.github.io/clinic/
+- Backend API (Railway): https://clinic-production-c56e3c79.up.railway.app/api
 
-## React Compiler
+### Demo accounts
+| Role   | Email            | Password  |
+|--------|------------------|-----------|
+| Admin  | admin@clinic.com | admin123  |
+| Doctor | sara@clinic.com  | doctor123 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Patients can register themselves from the Sign up page.
 
-## Expanding the ESLint configuration
+## Tech Stack
+- Frontend: React (Vite), React Router, Tailwind CSS v4, Axios
+- Backend: Node.js, Express
+- Database: MySQL
+- Auth: JWT (JSON Web Tokens) + bcrypt password hashing
+- Hosting: GitHub Pages (frontend), Railway (backend + MySQL)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+- Landing page plus email/password signup & login (hashed passwords, JWT sessions)
+- Role-based access control with three roles:
+  - Admin — create/delete doctors, view and manage all appointments
+  - Doctor — manage availability slots, confirm/complete/cancel their appointments
+  - Patient — browse doctors, book and cancel appointments
+- Doctor availability slots — patients can only book open, future slots
+- Appointment status workflow: pending → confirmed → completed
+- Server-side validation and error handling, SQL transactions for safe booking
+- Prevents overlapping slots and past-dated slots
+- Polished UI: light theme, interactive buttons, press-and-hold to confirm destructive actions
+
+## Database Schema
+Four related tables:
+- `users` — id, name, email, password (hashed), role
+- `doctors` — user_id → users.id, specialty, bio, fee
+- `availabilities` — doctor_id → users.id, date, start_time, end_time, is_booked
+- `appointments` — availability_id → availabilities.id, patient_id → users.id, doctor_id → users.id, reason, status
+
+## Getting Started (Local)
+
+### Prerequisites
+- Node.js
+- MySQL running locally (e.g. via XAMPP)
+
+### 1. Backend
+Create `server/.env`:
+```
+JWT_SECRET=your_secret_here
+```
+Then:
+```
+cd server
+npm install
+npm start
+```
+The server auto-creates the database and tables and seeds sample data on first run. API runs on http://localhost:5000.
+
+The backend also reads `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` from environment variables for cloud deployment (falling back to local XAMPP defaults).
+
+### 2. Frontend
+```
+cd client
+npm install
+npm run dev
+```
+App runs on http://localhost:5173.
+
+## Screenshots
+
+### Landing page
+![Landing page](screenshots/landing.png)
+
+### Login
+![Login](screenshots/login.png)
+
+### Admin dashboard
+![Admin dashboard](screenshots/admin-dashboard.png)
+
+### Doctor dashboard
+![Doctor dashboard](screenshots/doctor-dashboard.png)
+
+### Patient dashboard
+![Patient dashboard](screenshots/patient-dashboard.png)
+
+## Deployment
+- Backend + MySQL: deployed on Railway; the backend connects to the Railway MySQL instance via environment variables.
+- Frontend: deployed to GitHub Pages with the `gh-pages` package (`npm run deploy` in `client/`). Uses HashRouter and a Vite `base` of `/clinic/` for correct routing on GitHub Pages.
+
+## Author
+Khaled — CSCI426 Phase 2 
