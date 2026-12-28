@@ -272,7 +272,6 @@ app.get("/api/my/availabilities", auth, requireRole("doctor"), async (req, res) 
 // CREATE a slot (doctor for themselves, or admin for a given doctor)
 app.post("/api/availabilities", auth, requireRole("doctor", "admin"), async (req, res) => {
     const { date, start_time, end_time } = req.body;
-    // a doctor adds to their own calendar; an admin must say which doctor
     const doctorId = req.user.role === "admin" ? req.body.doctor_id : req.user.id;
 
     if (!doctorId || !date || !start_time || !end_time) {
@@ -281,12 +280,21 @@ app.post("/api/availabilities", auth, requireRole("doctor", "admin"), async (req
     if (end_time <= start_time) {
         return res.status(400).json({ error: "End time must be after start time" });
     }
-    // reject slots whose start time is already in the past
     if (new Date(`${date}T${start_time}`) < new Date()) {
         return res.status(400).json({ error: "Cannot create a slot in the past" });
     }
 
     try {
+        // prevent overlapping slots for the same doctor on the same date
+        const [clash] = await db.query(
+            `SELECT id FROM availabilities
+       WHERE doctor_id = ? AND date = ? AND start_time < ? AND end_time > ?`,
+            [doctorId, date, end_time, start_time]
+        );
+        if (clash.length > 0) {
+            return res.status(409).json({ error: "This overlaps a slot you already have" });
+        }
+
         const [result] = await db.query(
             "INSERT INTO availabilities (doctor_id, date, start_time, end_time) VALUES (?, ?, ?, ?)",
             [doctorId, date, start_time, end_time]

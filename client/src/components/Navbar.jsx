@@ -7,27 +7,29 @@ export default function Navbar() {
 
     const handleLogout = () => {
         logout();
-        navigate("/login");
+        navigate("/");
     };
 
     return (
-        <nav className="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10">
+        <nav className="border-b border-slate-200 bg-white sticky top-0 z-10">
             <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-                <Link to="/" className="text-lg font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                    Clinic Booking
+                <Link to="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                    <span className="grid place-items-center w-8 h-8 rounded-lg bg-teal-600 text-white">+</span>
+                    MediBook
                 </Link>
                 <div className="flex items-center gap-4 text-sm">
                     {user ? (
                         <>
-                            <span className="text-slate-400">{user.name} · <span className="text-cyan-400">{user.role}</span></span>
-                            <button onClick={handleLogout} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100">
+                            <span className="text-slate-500">{user.name} · <span className="text-teal-700 font-medium">{user.role}</span></span>
+                            <button onClick={handleLogout}
+                                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
                                 Logout
                             </button>
                         </>
                     ) : (
                         <>
-                            <Link to="/login" className="text-slate-300 hover:text-white">Login</Link>
-                            <Link to="/signup" className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white">Sign up</Link>
+                            <Link to="/login" className="text-slate-600 hover:text-teal-700 cursor-pointer">Login</Link>
+                            <Link to="/signup" className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition-colors cursor-pointer">Sign up</Link>
                         </>
                     )}
                 </div>
